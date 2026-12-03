@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3つのボタン利用状況レポート（2026年11月18日〜12月2日）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8e9ec);--mute:light-dark(#5b6170,#9aa0ac);--rule:light-dark(#d9dce2,#2a2f38);--soft:light-dark(#f4f5f7,#171b22);--c1:light-dark(#0b4f8a,#5aa2e6);--c2:light-dark(#c1121f,#ff5a63);--c3:light-dark(#9a6b00,#e0aa3a);--orange:light-dark(#e2621b,#f08a4b)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.2vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,.num{font-family:Literata,"Noto Sans JP",Georgia,serif;letter-spacing:-.02em;line-height:1.2}
+h1{font-size:clamp(28px,3.8vw,42px);font-weight:600;margin:0 0 14px;max-width:22ch}
+h2{font-size:clamp(21px,2.4vw,27px);font-weight:600;margin:0 0 8px}
+h3{font:600 17px/1.45 "Noto Sans JP",sans-serif;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.meta{color:var(--mute);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.answer{font-size:17px;max-width:46ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--rule);border-top:6px solid var(--k);border-radius:8px;padding:14px 14px 12px}
+.appbtn{width:54px;height:54px;border-radius:8px;background:#fff;border:1.5px solid var(--orange);display:grid;place-items:center;color:var(--orange);font:600 10px "Noto Sans JP";line-height:1.1;margin-bottom:10px}
+.appbtn svg{display:block;margin-bottom:2px}
+.card .name{font-weight:600}
+.card .pos{font-size:13px;color:var(--mute)}
+.card .num{font-size:clamp(32px,3.8vw,44px);font-weight:600;color:var(--k);margin:8px 0 0}
+.card .of{font-size:13px;color:var(--mute)}
+.short{background:var(--soft);border-radius:10px;padding:18px 22px;margin-top:26px}
+.short ul{margin:0;padding-left:1.2em;max-width:none;columns:2 340px;column-gap:40px}
+.short li{break-inside:avoid;margin-bottom:8px}
+.fig{position:relative;height:300px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12.5px "Noto Sans JP",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.key i{display:inline-block;width:14px;height:3px;background:var(--k);vertical-align:middle;margin-right:6px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-top:1px solid var(--rule)}
+.q .n{font:600 26px Literata,serif;color:var(--mute)}
+.q .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px 40px;align-items:start}
+.q .lead{font-size:16.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;border-bottom:1.5px solid var(--ink);font-size:13px}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px;padding:5px 0}
+.hb .bar{height:16px;border-radius:2px;background:var(--k)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.mix{display:flex;height:14px;border-radius:2px;overflow:hidden;min-width:110px}
+.mix span{display:block;height:100%}
+.bars .row{display:grid;grid-template-columns:3em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;padding:3px 0;font-variant-numeric:tabular-nums}
+.bars .bar{height:12px;background:var(--ink);opacity:.75;border-radius:1px}
+.bars .v{text-align:right}
+.box{border:1.5px solid var(--ink);border-radius:10px;padding:20px 22px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.verdict div{border-top:4px solid var(--k);padding-top:10px;font-size:15px}
+.verdict b:first-child{display:block;font-size:16px;margin-bottom:4px}
+ul{margin:0 0 12px;padding-left:1.2em;max-width:70ch}
+li{margin-bottom:6px}
+details{border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+details ul{font-size:14px;color:var(--mute);margin-top:10px}
+.rec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:light-dark(#eef4fb,#141c27);border-left:6px solid var(--c1);border-radius:10px;padding:clamp(18px,3vw,30px)}
+.rec .tag{font-weight:600;color:var(--c1);margin:0 0 4px}
+.rec a{color:var(--c1);font-weight:600;overflow-wrap:anywhere}
+.mock{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;align-self:start;box-shadow:0 1px 0 var(--rule)}
+.mhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:600;font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:10px}
+.mtitle{font-weight:600;margin-bottom:8px}
+.new{font-size:11px;background:var(--c1);color:var(--bg);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.mrow{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em 3.5em;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.mrow .bar{height:10px;border-radius:2px;background:var(--k)}
+.mrow span:nth-child(n+3){text-align:right;white-space:nowrap}
+.spark{display:flex;align-items:flex-end;gap:2px;height:48px;margin-top:12px}
+.spark i{flex:1;background:var(--c2);opacity:.8;border-radius:1px 1px 0 0}
+@media(max-width:900px){.rec{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.q .body{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center}.appbtn{margin:0}.card .num{margin:0;font-size:32px}.card .of{grid-column:2/-1}.q{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.hb{grid-template-columns:6em minmax(0,1fr) 6em}.mix{min-width:64px}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <p class="meta">Search Array · ボタン利用状況調査 · 対象期間：2026年11月18日〜12月2日（15日間・JST）</p>
+  <div class="top">
+    <div>
+      <h1>最も使われているのは真ん中の「対配列(同)」ボタン</h1>
+      <p class="answer">11月18日〜12月2日の総タップ数 <b>587,182回</b> のうち、約55%が真ん中の「対配列(同)」です。期間中に検索したユーザー（7,516人）の <b>97.5%</b>（7,330人）がいずれかのボタンを利用しています。</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="short">
+    <h3>要点</h3>
+    <ul id="short"></ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid2">
+    <div>
+      <h2>日別のタップ回数（11月18日〜12月2日）</h2>
+      <p class="meta">11月19日の「DBSDV 13弾」公開により約3.2倍へ急増し、11月21日（土）が期間ピークでした。</p>
+      <div class="key" id="key1"></div>
+      <div class="fig" id="daily-taps"></div>
+    </div>
+    <div>
+      <h2>日別の利用率推移（検索ユーザー比）</h2>
+      <p class="meta">その日に検索したユーザーのうち、各ボタンをタップした人の割合。15日間を通じて安定しています。</p>
+      <div class="key" id="key2"></div>
+      <div class="fig" id="daily-rate"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>調査項目ごとの回答</h2>
+  <div id="qs"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>その他の傾向</h2>
+  <div class="grid2">
+    <div>
+      <h3>ゲームタイトルごとの利用傾向</h3>
+      <p class="meta">各タイトルにおける3ボタンの割合（青：対配列(別) · 赤：対配列(同) · 黄：配列）。ドラゴンボールやガンバレジェンズは「対配列(同)」が中心、アイカツ！は「配列」、アーセナルベースは「対配列(別)」が多い傾向です。アーセナルベース VEブースターは「配列」ボタンのみのため100%となっています。</p>
+      <div id="games"></div>
+    </div>
+    <div>
+      <h3>時間帯別・曜日別の傾向（日本時間）</h3>
+      <p class="meta">朝9時頃から増加し、18時〜19時台にピークを迎えます。</p>
+      <div class="fig" id="hour" style="height:200px"></div>
+      <p class="meta" style="margin-top:14px">曜日別の1日あたり平均タップ数（全3ボタン合計）。期間中、水曜のみ3日・他の曜日は2日含まれるため日平均で比較しています。</p>
+      <div class="bars" id="weekday"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="box">
+    <h2>データの網羅性と取得できない項目について</h2>
+    <p class="meta">2026年11月18日 00:02:55 〜 12月2日 23:59:52（JST）の全15日間について、日別の欠損なく全件取得できています。</p>
+    <div class="verdict">
+      <div style="--k:#2e8b57"><b>15日間の日次比較は完全</b>全15日分が揃っており、日別のタップ数・利用者数・利用率・ゲーム別内訳を正確に比較できます。</div>
+      <div style="--k:var(--c3)"><b>月別推移は13日 vs 2日の参考値</b>対象期間が11/18〜12/2のため、11月は13日間・12月は2日間のみとなります。長期の月別トレンドは日別推移でご確認ください。</div>
+      <div style="--k:var(--c2)"><b>11/18以前のログは取得不可</b>6月のシステム移行後、ログ保持期間がサーバー7日・ログビューア約14日に設定されているため、過去の長期推移は自動削除されています。</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rec">
+    <div>
+      <p class="tag">ご提案</p>
+      <h2>管理画面「検索方法分析」への恒久保存について</h2>
+      <p>現在これらのタップログは約2週間で自動削除されます。今後の継続的な効果測定のため、検索履歴と同じデータベースへ永続保存し、管理画面の <b>検索方法分析</b> に「ボタン利用状況」セクションを追加することをご提案します。</p>
+      <p><a href="https://admin-staging.search-array.com/search-method-analytics">admin-staging.search-array.com/search-method-analytics</a></p>
+      <ul>
+        <li><b>確認できる内容：</b>任意の期間を指定し、対配列(別)・対配列(同)・配列のタップ数・利用者数・利用率を日別・月別・ゲーム別で確認可能。</li>
+        <li><b>実装方針：</b>既存の検索方法分析と同じ期間指定UIとDB基盤を流用でき、アプリ側の画面変更は不要です。</li>
+      </ul>
+      <p class="meta" style="margin:0">※ 新規開発となるため、ご希望の場合は別チケットとして起票・対応いたします。</p>
+    </div>
+    <div class="mock" aria-label="管理画面イメージ">
+      <div class="mhead"><span>検索方法分析</span><span class="meta">期間 2026/11/18 – 12/02</span></div>
+      <div class="mtitle">ボタン利用状況 <span class="new">追加イメージ</span></div>
+      <div id="mock"></div>
+      <p class="meta" style="margin:10px 0 0;font-size:12px">11/18〜12/2の実測値を用いた表示イメージ（日別棒グラフ：対配列(同)）</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details open>
+    <summary>集計方法と技術的な補足</summary>
+    <ul id="tech"></ul>
+  </details>
+</div></section>
+
+<script id="d" type="application/json">
+{
+ "dedup_removed": 10169,
+ "taps": 587182,
+ "first": "2026-11-18T00:02:55+09:00",
+ "last": "2026-12-02T23:59:52+09:00",
+ "searchers": 7516,
+ "searches": 528635,
+ "window": {
+  "double-separate": {"taps": 122406, "users": 4134, "taps_per_user": 29.6, "median": 5, "top10_share": 60.9, "sessions": 27931, "usage_rate": 55.0, "per_100_searches": 23.2},
+  "double-shared": {"taps": 321244, "users": 4567, "taps_per_user": 70.3, "median": 22, "top10_share": 49.0, "sessions": 57596, "usage_rate": 60.8, "per_100_searches": 60.8},
+  "single": {"taps": 143532, "users": 4699, "taps_per_user": 30.5, "median": 8, "top10_share": 56.7, "sessions": 28629, "usage_rate": 62.5, "per_100_searches": 27.2},
+  "any_users": 7330,
+  "any_rate": 97.5,
+  "combos": {
+   "double-separate+double-shared+single": 1893,
+   "single": 1408,
+   "double-shared+single": 904,
+   "double-separate+double-shared": 886,
+   "double-shared": 884,
+   "double-separate": 861,
+   "double-separate+single": 494
+  }
+ },
+ "daily": [
+  {"d": "2026-11-18", "double-separate": 4246, "double-shared": 8222, "single": 4415, "users": {"double-separate": 484, "double-shared": 769, "single": 500}, "any_users": 1390, "searchers": 1420, "searches": 15726, "rate": {"double-separate": 34.1, "double-shared": 54.2, "single": 35.2}},
+  {"d": "2026-11-19", "double-separate": 11543, "double-shared": 32271, "single": 10821, "users": {"double-separate": 1125, "double-shared": 1675, "single": 1186}, "any_users": 2793, "searchers": 2811, "searches": 50425, "rate": {"double-separate": 40.0, "double-shared": 59.6, "single": 42.2}},
+  {"d": "2026-11-20", "double-separate": 10095, "double-shared": 27860, "single": 10817, "users": {"double-separate": 1109, "double-shared": 1717, "single": 1207}, "any_users": 2964, "searchers": 2949, "searches": 43918, "rate": {"double-separate": 37.6, "double-shared": 58.2, "single": 40.9}},
+  {"d": "2026-11-21", "double-separate": 12039, "double-shared": 34298, "single": 13135, "users": {"double-separate": 1310, "double-shared": 2005, "single": 1404}, "any_users": 3436, "searchers": 3419, "searches": 52987, "rate": {"double-separate": 38.3, "double-shared": 58.6, "single": 41.1}},
+  {"d": "2026-11-22", "double-separate": 11833, "double-shared": 30073, "single": 11609, "users": {"double-separate": 1253, "double-shared": 1859, "single": 1299}, "any_users": 3248, "searchers": 3253, "searches": 48504, "rate": {"double-separate": 38.5, "double-shared": 57.1, "single": 39.9}},
+  {"d": "2026-11-23", "double-separate": 9885, "double-shared": 26530, "single": 11018, "users": {"double-separate": 1102, "double-shared": 1755, "single": 1154}, "any_users": 3010, "searchers": 3003, "searches": 42827, "rate": {"double-separate": 36.7, "double-shared": 58.4, "single": 38.4}},
+  {"d": "2026-11-24", "double-separate": 6517, "double-shared": 16741, "single": 7806, "users": {"double-separate": 784, "double-shared": 1327, "single": 867}, "any_users": 2319, "searchers": 2306, "searches": 28353, "rate": {"double-separate": 34.0, "double-shared": 57.5, "single": 37.6}},
+  {"d": "2026-11-25", "double-separate": 6780, "double-shared": 16739, "single": 9180, "users": {"double-separate": 834, "double-shared": 1382, "single": 931}, "any_users": 2397, "searchers": 2378, "searches": 29311, "rate": {"double-separate": 35.1, "double-shared": 58.1, "single": 39.2}},
+  {"d": "2026-11-26", "double-separate": 6429, "double-shared": 16097, "single": 8321, "users": {"double-separate": 786, "double-shared": 1352, "single": 843}, "any_users": 2342, "searchers": 2326, "searches": 27943, "rate": {"double-separate": 33.8, "double-shared": 58.1, "single": 36.2}},
+  {"d": "2026-11-27", "double-separate": 7368, "double-shared": 17564, "single": 8995, "users": {"double-separate": 954, "double-shared": 1469, "single": 1067}, "any_users": 2653, "searchers": 2630, "searches": 30716, "rate": {"double-separate": 36.3, "double-shared": 55.9, "single": 40.6}},
+  {"d": "2026-11-28", "double-separate": 9691, "double-shared": 25201, "single": 12232, "users": {"double-separate": 1076, "double-shared": 1732, "single": 1195}, "any_users": 3046, "searchers": 3008, "searches": 41987, "rate": {"double-separate": 35.8, "double-shared": 57.6, "single": 39.7}},
+  {"d": "2026-11-29", "double-separate": 9174, "double-shared": 24376, "single": 11390, "users": {"double-separate": 1081, "double-shared": 1713, "single": 1198}, "any_users": 3017, "searchers": 2984, "searches": 39992, "rate": {"double-separate": 36.2, "double-shared": 57.4, "single": 40.1}},
+  {"d": "2026-11-30", "double-separate": 6065, "double-shared": 15788, "single": 8648, "users": {"double-separate": 792, "double-shared": 1320, "single": 900}, "any_users": 2317, "searchers": 2282, "searches": 26735, "rate": {"double-separate": 34.7, "double-shared": 57.8, "single": 39.4}},
+  {"d": "2026-12-01", "double-separate": 5768, "double-shared": 14526, "single": 7600, "users": {"double-separate": 734, "double-shared": 1236, "single": 854}, "any_users": 2146, "searchers": 2137, "searches": 24668, "rate": {"double-separate": 34.3, "double-shared": 57.8, "single": 40.0}},
+  {"d": "2026-12-02", "double-separate": 4973, "double-shared": 14958, "single": 7545, "users": {"double-separate": 713, "double-shared": 1225, "single": 813}, "any_users": 2159, "searchers": 2153, "searches": 24543, "rate": {"double-separate": 33.1, "double-shared": 56.9, "single": 37.8}}
+ ],
+ "by_month": {
+  "2026-11": {"label": "11月（18〜30日・13日間）", "double-separate": {"taps": 111665, "users": 3956, "avg_day": 8590}, "double-shared": {"taps": 291760, "users": 4400, "avg_day": 22443}, "single": {"taps": 128387, "users": 4485, "avg_day": 9876}, "any_users": 7126},
+  "2026-12": {"label": "12月（1〜2日・2日間）", "double-separate": {"taps": 10741, "users": 1144, "avg_day": 5371}, "double-shared": {"taps": 29484, "users": 1788, "avg_day": 14742}, "single": {"taps": 15145, "users": 1329, "avg_day": 7573}, "any_users": 3127}
+ },
+ "hour": {
+  "double-separate": [595, 396, 160, 142, 146, 134, 273, 398, 527, 3025, 8278, 8368, 8747, 8183, 9188, 9562, 9878, 10265, 12370, 11366, 9133, 5529, 3796, 1947],
+  "double-shared": [1773, 953, 571, 509, 331, 319, 655, 1003, 1424, 7127, 19177, 21559, 22468, 22831, 24760, 24935, 27027, 29708, 30410, 29564, 24264, 15375, 9587, 4914],
+  "single": [1078, 469, 403, 362, 212, 117, 372, 542, 694, 2472, 8498, 9931, 9716, 10576, 11303, 11100, 10928, 12440, 13512, 13284, 10845, 6930, 4574, 3174]
+ },
+ "weekday": {
+  "double-separate": [15950, 12285, 15999, 17972, 17463, 21730, 21007],
+  "double-shared": [42318, 31267, 39919, 48368, 45424, 59499, 54449],
+  "single": [19666, 15406, 21140, 19142, 19812, 25367, 22999]
+ },
+ "games": [
+  {"game": "dbsdv-13", "label": "DBSDV 13弾", "taps": 301853, "users": 3192, "double-separate": 61692, "double-shared": 201345, "single": 38816},
+  {"game": "vr-5", "label": "バーサスロード5弾", "taps": 127843, "users": 1928, "double-separate": 30732, "double-shared": 75144, "single": 21967},
+  {"game": "aikatsu1", "label": "アイカツ！アンコール1弾", "taps": 114099, "users": 1542, "double-separate": 13693, "double-shared": 31659, "single": 68747},
+  {"game": "abve-05", "label": "アーセナルベース S05", "taps": 21521, "users": 841, "double-separate": 11047, "double-shared": 4725, "single": 5749},
+  {"game": "am-s2", "label": "アイマス ツアーズS2弾", "taps": 6489, "users": 245, "double-separate": 2453, "double-shared": 1768, "single": 2268},
+  {"game": "dbsdv-12", "label": "DBSDV 12弾", "taps": 4994, "users": 686, "double-separate": 1103, "double-shared": 3298, "single": 593},
+  {"game": "abveb-05", "label": "アーセナルベース VEブースター", "taps": 3154, "users": 279, "double-separate": 0, "double-shared": 0, "single": 3154},
+  {"game": "dbsdv-11", "label": "DBSDV 11弾", "taps": 1434, "users": 236, "double-separate": 327, "double-shared": 851, "single": 256}
+ ]
+}
+</script>
+
+<script>
+{
+const D = JSON.parse(document.getElementById('d').textContent);
+const A = ['double-separate', 'double-shared', 'single'];
+const L = {'double-separate': '対配列(別)', 'double-shared': '対配列(同)', 'single': '配列'};
+const K = {'double-separate': 'var(--c1)', 'double-shared': 'var(--c2)', 'single': 'var(--c3)'};
+const POS = {'double-separate': '左ボタン', 'double-shared': '真ん中ボタン', 'single': '右ボタン'};
+const f = n => Number(n).toLocaleString('ja-JP');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const w = D.window;
+const pct = a => (w[a].taps / D.taps * 100).toFixed(1);
+
+const ico = {
+  'double-separate': '<svg width="26" height="18" viewBox="0 0 26 18"><path d="M3 2v14M3 16l-2.5-3.5M3 16l2.5-3.5M23 16V2M23 2l-2.5 3.5M23 2l2.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 4h10M8 7.5h10M8 11h10M8 14.5h10" stroke="currentColor" stroke-width="1.8"/></svg>',
+  'double-shared': '<svg width="26" height="18" viewBox="0 0 26 18"><path d="M4 1v16M4 1L1.5 4.5M4 1l2.5 3.5M4 17l-2.5-3.5M4 17l2.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M10 4h14M10 7.5h14M10 11h14M10 14.5h14" stroke="currentColor" stroke-width="1.8"/></svg>',
+  'single': '<svg width="26" height="18" viewBox="0 0 26 18"><path d="M5 4h16M5 7.5h16M5 11h16M5 14.5h16" stroke="currentColor" stroke-width="1.8"/></svg>'
+};
+const appbtn = a => `<div class="appbtn">${ico[a]}${a === 'single' ? '配列' : '対配列'}</div>`;
+
+document.getElementById('cards').innerHTML = A.map(a =>
+  `<div class="card" style="--k:${K[a]}">${appbtn(a)}<div><div class="name">${L[a]}</div><div class="pos">${POS[a]}</div></div><div class="num">${pct(a)}%</div><div class="of">${f(w[a].taps)}回 · ${f(w[a].users)}人（利用率 ${w[a].usage_rate}%）</div></div>`
+).join('');
+
+document.getElementById('short').innerHTML = [
+  `<b>対配列(同)（真ん中）</b>が最多タップ：${f(w['double-shared'].taps)}回（全体の <b>${pct('double-shared')}%</b>）、1人あたり平均 ${w['double-shared'].taps_per_user}回。`,
+  `<b>配列（右）</b>が最多利用者数：${f(w.single.users)}人（検索ユーザーの <b>${w.single.usage_rate}%</b>）。`,
+  `<b>対配列(別)（左）</b>は利用者数が最少（${f(w['double-separate'].users)}人 / ${w['double-separate'].usage_rate}%）で、タップ数は ${f(w['double-separate'].taps)}回（${pct('double-separate')}%）。`,
+  `期間中に検索したユーザー ${f(D.searchers)}人のうち、<b>${w.any_rate}%</b>（${f(w.any_users)}人）がいずれかのボタンを1回以上利用。`,
+  `一部の非常にアクティブなユーザー（上位10%）が全タップの <b>${w['double-shared'].top10_share}%〜${w['double-separate'].top10_share}%</b> を占めています。`,
+  `11月19日に「DBSDV 13弾」が追加されたことでタップ数が前日の約3.2倍に急増し、11月21日（土）が期間ピーク（59,472回）でした。`
+].map(t => `<li>${t}</li>`).join('');
+
+const keyHtml = A.map(a => `<span style="--k:${K[a]}"><i></i>${L[a]}</span>`).join('');
+document.getElementById('key1').innerHTML = keyHtml;
+document.getElementById('key2').innerHTML = keyHtml;
+
+const drawDaily = (el, valFn, ymax, yFmt, noteFn) => {
+  const ds = D.daily;
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight;
+    if (W < 200) return;
+    const m = {l: 48, r: 16, t: 24, b: 30}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const x = i => m.l + i / (ds.length - 1) * iw;
+    const y = v => m.t + ih - v / ymax * ih;
+    let g = '';
+    for (let k = 0; k <= 4; k++) {
+      const v = ymax * k / 4;
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/>`;
+      g += `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${yFmt(v)}</text>`;
+    }
+    A.forEach(a => {
+      const pts = ds.map((r, i) => `${x(i).toFixed(1)},${y(valFn(r, a)).toFixed(1)}`).join(' ');
+      g += `<polyline fill="none" stroke="${K[a]}" stroke-width="${a === 'double-shared' ? 2.4 : 1.7}" stroke-linejoin="round" points="${pts}"/>`;
+      ds.forEach((r, i) => {
+        g += `<circle cx="${x(i).toFixed(1)}" cy="${y(valFn(r, a)).toFixed(1)}" r="2.6" fill="${K[a]}"/>`;
+      });
+    });
+    ds.forEach((r, i) => {
+      if (W < 460 && i % 3 !== 0 && i !== ds.length - 1) return;
+      if (W >= 460 && i % 2 !== 0 && i !== ds.length - 1) return;
+      const lbl = r.d.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/');
+      g += `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : (i === ds.length - 1 ? 'end' : 'middle')}">${lbl}</text>`;
+    });
+    if (noteFn) g += noteFn(x, y, m, ih);
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  };
+  new ResizeObserver(draw).observe(el);
+};
+
+drawDaily(
+  document.getElementById('daily-taps'),
+  (r, a) => r[a],
+  36000,
+  v => v ? (v / 1000).toFixed(0) + 'k' : '0',
+  (x, y, m) => `<text x="${x(1) + 6}" y="${m.t - 6}">11/19 DBSDV 13弾公開</text>`
+);
+
+drawDaily(
+  document.getElementById('daily-rate'),
+  (r, a) => r.rate[a],
+  80,
+  v => v + '%',
+  null
+);
+
+const hb = (rows, max, val) => rows.map(([a, v]) =>
+  `<div class="hb" style="--k:${K[a]}"><span>${L[a]}</span><div class="bar" style="width:${v / max * 100}%"></div><span class="v">${val(v)}</span></div>`
+).join('');
+
+const dailyTable = `<div class="scroll"><table>
+  <thead><tr><th>日付</th><th>検索人数</th><th>検索回数</th>${A.map(a => `<th style="color:${K[a]}">${L[a]}<br><span class="meta">回数 (利用率)</span></th>`).join('')}</tr></thead>
+  <tbody>${D.daily.map(r => `<tr>
+    <td>${r.d.slice(5).replace('-', '/')}</td>
+    <td>${f(r.searchers)}人</td>
+    <td>${f(r.searches)}回</td>
+    ${A.map(a => `<td>${f(r[a])} <span class="meta">(${r.rate[a].toFixed(1)}%)</span></td>`).join('')}
+  </tr>`).join('')}</tbody>
+</table></div>`;
+
+const monthNote = `<div class="scroll" style="margin-top:14px"><table>
+  <thead><tr><th>月（参考・対象日数）</th>${A.map(a => `<th style="color:${K[a]}">${L[a]}（日平均）</th>`).join('')}</tr></thead>
+  <tbody>${Object.values(D.by_month).map(m => `<tr>
+    <td>${m.label}</td>
+    ${A.map(a => `<td>${f(m[a].taps)}回 (${f(m[a].avg_day)}/日)</td>`).join('')}
+  </tr>`).join('')}</tbody>
+</table></div>`;
+
+const comboRows = [
+  ['3ボタンすべて利用', w.combos['double-separate+double-shared+single']],
+  ['「配列」のみ利用', w.combos['single']],
+  ['「対配列(同) ＋ 配列」のみ', w.combos['double-shared+single']],
+  ['「対配列(別) ＋ 対配列(同)」のみ', w.combos['double-separate+double-shared']],
+  ['「対配列(同)」のみ利用', w.combos['double-shared']],
+  ['「対配列(別)」のみ利用', w.combos['double-separate']],
+  ['「対配列(別) ＋ 配列」のみ', w.combos['double-separate+single']]
+];
+
+const Q = [
+  [
+    '累計タップ回数（11月18日〜12月2日）',
+    `対象15日間の合計タップ数は <b>${f(D.taps)}回</b>（重複ログ ${f(D.dedup_removed)}件を除外済み）です。<b>対配列(同)</b> が全体の半数以上（${pct('double-shared')}%）を占めています。`,
+    hb(A.map(a => [a, w[a].taps]), w['double-shared'].taps, v => `${f(v)}回`)
+  ],
+  [
+    '日別・月別のタップ回数・利用率の推移',
+    `対象期間が15日間のため、<b>日別</b>でタップ回数と利用率（その日の検索ユーザーに対するタップした人の割合）を集計しました。11/19以降タップ数は大きく増えましたが、日別の利用率は各ボタンほぼ一定（対配列(同) 54〜60%・配列 35〜42%・対配列(別) 33〜40%）で推移しています。<br><span class="meta">※ 11月（18〜30日の13日間）と12月（1〜2日の2日間）の月別合計は下表をご参照ください（2日のみの12月は参考値です）。</span>`,
+    dailyTable + monthNote
+  ],
+  [
+    '利用ユーザー数（重複を除く）',
+    `15日間で各ボタンを1回以上タップしたユニークユーザー数と、同期間の検索ユーザー <b>${f(D.searchers)}人</b> に対する利用率です。いずれかのボタンを利用した人は <b>${f(w.any_users)}人（${w.any_rate}%）</b> で、検索ユーザーのほぼ全員が使っています。`,
+    hb(A.map(a => [a, w[a].users]), w.single.users, v => `${f(v)}人`) +
+    `<p class="meta" style="margin-top:8px">期間通算の利用率：配列 ${w.single.usage_rate}% / 対配列(同) ${w['double-shared'].usage_rate}% / 対配列(別) ${w['double-separate'].usage_rate}%</p>`
+  ],
+  [
+    'ユーザー1人あたりの平均タップ回数',
+    `1人あたりの平均は、ヘビーユーザー（利用回数上位10%が全タップの ${w['double-shared'].top10_share}%〜${w['double-separate'].top10_share}% を占める）によって大きく引き上げられています。一般的なユーザーの利用実態に近い<b>中央値</b>（真ん中の順位の人の回数）もあわせて記載しています。`,
+    `<div class="scroll"><table>
+      <thead><tr><th>ボタン</th><th>平均タップ数</th><th>中央値（一般ユーザー目安）</th><th>上位10%のシェア</th></tr></thead>
+      <tbody>${A.map(a => `<tr>
+        <td style="color:${K[a]}">${L[a]}</td>
+        <td>${w[a].taps_per_user}回</td>
+        <td>${w[a].median}回</td>
+        <td>${w[a].top10_share}%</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`
+  ],
+  [
+    '3つのボタンの利用状況の比較（併用パターン含む）',
+    `タップ回数と100検索あたりの利用頻度では <b>対配列(同)</b> が圧倒的1位（他2ボタンの2倍以上）です。一方で「1回でも触った人数」では <b>配列</b> がわずかに最多（4,699人）となっています。また、多くのユーザーが複数ボタンを使い分けており、ボタン利用者の <b>25.8%（1,893人）</b> が3つすべてを使用していました。`,
+    `<div class="scroll"><table>
+      <thead><tr><th>比較指標（11/18〜12/2）</th>${A.map(a => `<th style="color:${K[a]}">${L[a]}</th>`).join('')}</tr></thead>
+      <tbody>
+        <tr><td>タップ数シェア</td>${A.map(a => `<td>${pct(a)}%</td>`).join('')}</tr>
+        <tr><td>1日あたり平均タップ数</td>${A.map(a => `<td>${f(Math.round(w[a].taps / 15))}回</td>`).join('')}</tr>
+        <tr><td>利用率（検索ユーザー比）</td>${A.map(a => `<td>${w[a].usage_rate}%</td>`).join('')}</tr>
+        <tr><td>100検索あたりタップ数</td>${A.map(a => `<td>${w[a].per_100_searches}回</td>`).join('')}</tr>
+        <tr><td>セッション数</td>${A.map(a => `<td>${f(w[a].sessions)}</td>`).join('')}</tr>
+      </tbody>
+    </table></div>
+    <div class="scroll" style="margin-top:14px"><table>
+      <thead><tr><th>ユーザーの併用パターン（計 ${f(w.any_users)}人）</th><th>人数</th><th>割合</th></tr></thead>
+      <tbody>${comboRows.map(([name, cnt]) => `<tr><td>${name}</td><td>${f(cnt)}人</td><td>${(cnt / w.any_users * 100).toFixed(1)}%</td></tr>`).join('')}</tbody>
+    </table></div>`
+  ]
+];
+
+document.getElementById('qs').innerHTML = Q.map(([t, lead, vis], i) =>
+  `<div class="q"><div class="n">${i + 1}</div><div><h3>${t}</h3><div class="body"><p class="lead">${lead}</p><div>${vis}</div></div></div></div>`
+).join('');
+
+document.getElementById('games').innerHTML = `<div class="scroll"><table>
+  <thead><tr><th>ゲームタイトル</th><th>タップ数</th><th>利用者数</th><th style="text-align:left">ボタン割合</th></tr></thead>
+  <tbody>${D.games.map(x => `<tr>
+    <td>${esc(x.label)}</td>
+    <td>${f(x.taps)}</td>
+    <td>${f(x.users)}人</td>
+    <td><div class="mix">${A.map(a => `<span title="${L[a]} ${f(x[a])}回 (${(x[a]/x.taps*100).toFixed(1)}%)" style="width:${x[a] / x.taps * 100}%;background:${K[a]}"></span>`).join('')}</div></td>
+  </tr>`).join('')}</tbody>
+</table></div>`;
+
+const hs = document.getElementById('hour');
+const hsum = [...Array(24)].map((_, h) => A.reduce((s, a) => s + D.hour[a][h], 0));
+const hdraw = () => {
+  const W = hs.clientWidth, H = hs.clientHeight;
+  if (W < 120) return;
+  const m = {l: 8, r: 8, t: 22, b: 24}, iw = W - m.l - m.r, ih = H - m.t - m.b, mx = Math.max(...hsum), bw = iw / 24;
+  let g = '';
+  hsum.forEach((v, h) => {
+    const bh = v / mx * ih;
+    g += `<rect x="${m.l + h * bw + 1}" y="${m.t + ih - bh}" width="${Math.max(bw - 2, 1)}" height="${bh}" fill="${h === 18 ? 'var(--c2)' : 'var(--ink)'}" opacity="${h === 18 ? 1 : .5}"/>`;
+    if (h % 3 === 0) g += `<text x="${m.l + h * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${h}時</text>`;
+  });
+  g += `<text x="${m.l + 18 * bw + bw / 2}" y="${m.t + ih - hsum[18] / mx * ih - 6}" text-anchor="middle">ピーク (18時台)</text>`;
+  hs.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+};
+new ResizeObserver(hdraw).observe(hs);
+
+const wd = ['月', '火', '水', '木', '金', '土', '日'];
+const wdays = [2, 2, 3, 2, 2, 2, 2];
+const wavg = wd.map((_, i) => Math.round(A.reduce((s, a) => s + D.weekday[a][i], 0) / wdays[i]));
+const wmx = Math.max(...wavg);
+document.getElementById('weekday').innerHTML = wd.map((d, i) =>
+  `<div class="row"><span>${d}曜</span><div class="bar" style="width:${wavg[i] / wmx * 100}%"></div><span class="v">${f(wavg[i])}回/日</span></div>`
+).join('');
+
+{
+  const mx = w['double-shared'].taps;
+  const smx = Math.max(...D.daily.map(r => r['double-shared']));
+  document.getElementById('mock').innerHTML =
+    `<div class="mrow" style="font-weight:600;color:var(--mute)"><span>ボタン</span><span>タップ数</span><span>人数</span><span>利用率</span></div>` +
+    A.map(a => `<div class="mrow" style="--k:${K[a]}"><span>${L[a]}</span><div class="bar" style="width:${w[a].taps / mx * 100}%"></div><span>${f(w[a].users)}人</span><span>${w[a].usage_rate.toFixed(0)}%</span></div>`).join('') +
+    `<div class="spark" title="対配列(同) 日別タップ数">${D.daily.map(r => `<i style="height:${r['double-shared'] / smx * 100}%"></i>`).join('')}</div>` +
+    `<div class="meta" style="font-size:12px">日別タップ数（対配列(同)・11/18〜12/2）</div>`;
+}
+
+document.getElementById('tech').innerHTML = [
+  `<b>集計対象ログ：</b>各ボタン押下時に送信されるログ（<code>double-separate</code>＝対配列(別)、<code>double-shared</code>＝対配列(同)、<code>single</code>＝配列）を Grafana Loki より 2026年11月18日 00:00〜12月2日 23:59（JST）で全件抽出しました。`,
+  `<b>重複除外：</b>ログ収集エージェント（Alloy）のファイルローテーションに伴う再送信（<code>(time, action_type, user_id, session_id, category)</code> の完全一致）<code>${f(D.dedup_removed)}</code>件を除外し、有効タップ数 <code>${f(D.taps)}</code>件として集計しています。`,
+  `<b>利用率の分母：</b>同期間の本番データベース <code>search_histories</code> テーブルにおけるユニーク検索ユーザー数（15日間合計 <code>${f(D.searchers)}</code>人、総検索回数 <code>${f(D.searches)}</code>回）および日別ユニーク検索ユーザー数を使用しています。`,
+  `<b>日別と期間全体の利用人数差について：</b>過去の検索結果画面を再表示・操作した際など、その日に新規検索を実行せずにボタンのみタップした場合があるため、日別ではボタン利用者数（例：11/21 3,436人）が同日の検索履歴ユーザー数（3,419人）をわずかに上回る日がありますが、15日間通算では 7,330人 / 7,516人（97.5%）となっています。`,
+  `<b>仕様上の補足：</b>6月24日以降、詳細モーダル内のタイトルタップも同じ <code>single</code>（配列）アクションとして記録されるため、「配列」の数値には詳細モーダルからの遷移分も含まれます。`
+].map(t => `<li>${t}</li>`).join('');
+}
+</script>
+</body>
+</html>
